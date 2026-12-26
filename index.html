@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf9f5">
+  <title>见字 · 在故事里，认真认识一个人</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" type="module"></script>
+</head>
+<body>
+  <div class="demo-bar" role="region" aria-label="演示控制">
+    <span class="demo-mark"><span class="live-dot"></span>本机演示</span>
+    <span class="demo-divider" aria-hidden="true"></span>
+    <label for="actor">当前以</label>
+    <select id="actor" aria-label="切换演示用户"></select>
+    <span class="demo-state" id="save-state" aria-live="polite">正在准备示例信件…</span>
+    <button class="demo-reset" id="reset-demo" type="button">重新载入示例</button>
+    <button class="demo-reset" id="clear-demo" type="button">清空演示数据</button>
+  </div>
+  <header class="topbar">
+    <a class="wordmark" href="#read" aria-label="见字首页"><span class="wordmark-flower" aria-hidden="true">✳</span><span>见字</span><span class="wordmark-sub">在故事里认真认识一个人</span></a>
+    <nav class="primary-nav" aria-label="主导航">
+      <button class="nav-link is-active" data-page="read">读信</button>
+      <button class="nav-link" data-page="connections">往来 <span class="nav-count" id="connection-count"></span></button>
+      <button class="nav-link" data-page="me">我的</button>
+    </nav>
+    <button class="button button-primary write-nav" data-action="compose">写一封信 <span aria-hidden="true">↗</span></button>
+  </header>
+  <main id="app" tabindex="-1" aria-live="polite"></main>
+  <footer class="site-footer">
+    <span class="footer-mark" aria-hidden="true">✳</span>
+    <p>认真认识一个人，可以从听完一个故事开始。</p>
+    <span>本机演示 · 虚构角色 · 不连接服务器</span>
+  </footer>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
