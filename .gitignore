@@ -1,15 +1,18 @@
+node_modules/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
 # Local editor and OS files
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 
+# Planning notes and local artifacts
 .planning/
-.env
-.env.*
-!.env.example
-
-# Local browser / test artifacts
 screenshots/
 test-results/
 *.log

@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#faf9f5">
   <title>见字 · 在故事里，认真认识一个人</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" type="module"></script>
+  <style>[hidden]{display:none!important}</style>
+  <link rel="stylesheet" href="styles.css?v=0.2.6">
+  <script src="app.js?v=0.2.6" type="module"></script>
 </head>
 <body>
-  <div class="demo-bar" role="region" aria-label="演示控制">
-    <span class="demo-mark"><span class="live-dot"></span>本机演示</span>
+  <div class="demo-bar" id="account-bar" role="region" aria-label="账号状态">
+    <span class="demo-mark"><span class="live-dot"></span><span id="account-status">连接服务中</span></span>
     <span class="demo-divider" aria-hidden="true"></span>
-    <label for="actor">当前以</label>
-    <select id="actor" aria-label="切换演示用户"></select>
-    <span class="demo-state" id="save-state" aria-live="polite">正在准备示例信件…</span>
-    <button class="demo-reset" id="reset-demo" type="button">重新载入示例</button>
-    <button class="demo-reset" id="clear-demo" type="button">清空演示数据</button>
+    <span class="demo-state" id="save-state" aria-live="polite">正在检查登录状态…</span>
+    <button class="demo-reset" id="account-button" type="button" hidden>登录 / 注册</button>
+    <button class="demo-reset" id="logout-button" type="button" hidden>退出登录</button>
   </div>
   <header class="topbar">
     <a class="wordmark" href="#read" aria-label="见字首页"><span class="wordmark-flower" aria-hidden="true">✳</span><span>见字</span><span class="wordmark-sub">在故事里认真认识一个人</span></a>
@@ -31,7 +30,7 @@
   <footer class="site-footer">
     <span class="footer-mark" aria-hidden="true">✳</span>
     <p>认真认识一个人，可以从听完一个故事开始。</p>
-    <span>本机演示 · 虚构角色 · 不连接服务器</span>
+    <span>多人账号内测 · 未经人工审核 · 请勿发布敏感个人信息</span>
   </footer>
   <dialog id="modal" class="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
