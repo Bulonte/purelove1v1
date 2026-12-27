@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#061725"><title>后台管理 · 带上我的眼睛</title><link rel="stylesheet" href="/src/style.css">
+</head>
+<body><main>
+<header><span class="mark">深海声学站 / 管理后台</span><a href="/">返回体验</a></header>
+<section id="admin-login"><h1>管理员登录</h1><form id="admin-form"><label>管理员密码<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="primary">登录后台</button></form></section>
+<section id="admin-panel" hidden><nav><h1>用户管理</h1><button id="admin-logout">退出后台</button></nav><p id="admin-message" role="status"></p><div id="admin-users"></div><div id="admin-detail"></div></section>
+<footer><p id="error" role="alert"></p></footer>
+</main><script type="module" src="/src/admin.ts"></script></body></html>

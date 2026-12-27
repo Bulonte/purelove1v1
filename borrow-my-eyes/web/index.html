@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#061725"><title>带上我的眼睛 · 林遥</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main>
+<header><span class="mark"><svg viewBox="0 0 32 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 12Q16 -7 31 12Q16 31 1 12Z"/><circle cx="16" cy="12" r="5"/></svg> 深海声学站</span><span id="mode">连接中</span></header><div id="server-clock">服务器北京时间同步中</div>
+<section id="welcome">
+ <div class="hero"><small>夜班通信　/　01</small><h1>带上我的眼睛</h1><p>海底没有日落。<br>今晚，带林遥去看看你的世界。</p></div>
+ <div class="intro"><div class="voice">林遥 <span>AI · 夜班值守员</span></div><blockquote>今天站里的灯又准点落山了。<br>你那边呢？</blockquote>
+ <p class="note" id="privacy"></p>
+ <form id="connect"><label for="username">用户名<input id="username" placeholder="请输入用户名" aria-label="用户名" autocomplete="nickname" maxlength="32" required></label><label class="consent"><input id="consent" type="checkbox" required>我同意按上方说明保存对话和分享的图片</label><label class="consent"><input id="memory-consent" type="checkbox">我另外同意保存林遥的长期记忆</label><button class="primary" id="begin" disabled>进入　→</button></form></div>
+</section>
+<section id="room" hidden>
+ <nav><button id="walk" hidden>开启前台同行</button><label id="walk-settings" hidden>画面感知：<select id="profile"></select></label><label id="companion-settings" hidden>陪伴主动度：<select id="companion"></select></label><button id="quiet" hidden>安静陪我</button><button id="finish">今天先到这儿</button></nav>
+ <div class="frame"><img id="preview" hidden alt="当前画面"><video hidden muted playsinline id="video"></video><span id="state">还没有分享画面</span></div>
+ <div id="timing"></div>
+ <article><div class="voice">林遥 <span>AI · 夜班值守员</span><button id="history">本局对话</button><button id="archive">用户归档 / 林遥记忆</button></div>
+ <span id="previous" hidden>上一条</span><blockquote id="line"></blockquote>
+ <div id="wish" hidden><label><input type="checkbox" id="reply">回应她刚才那句</label><button id="dismiss">换一个话题</button></div></article>
+ <div class="controls">
+ <div id="samples" hidden><button data-sample="cup"><img src="/still.svg#cup" alt="">杯影</button><button data-sample="desk"><img src="/still.svg#desk" alt="">桌面</button><button data-sample="turned"><img src="/still.svg#turned" alt="">转个角度</button></div>
+ <div id="manual" hidden><button id="shoot">拍一张</button><button id="album">从相册选</button><input hidden id="capture" type="file" accept="image/*" capture="environment"><input hidden id="file" type="file" accept="image/*"></div>
+ <form id="compose"><input id="text" maxlength="160" placeholder="说一句…" aria-label="说一句"><button type="button" id="discard" hidden>取消</button><button class="primary" id="send">发送</button></form>
+ <p class="note" id="feedback" aria-live="polite"></p></div>
+</section>
+<section id="ending" hidden><small>夜班通信　/　已结束</small><h2>今天先到这儿</h2><div id="recap"></div><button class="primary" id="again">保留记录，回到首页</button></section>
+<footer><p id="error" role="alert"></p><button hidden id="sync">同步记录</button><button hidden id="clear">清除本局</button></footer>
+</main>
+<dialog id="password-dialog" aria-label="密码">
+ <form method="dialog"><input id="login-password" type="password" aria-label="密码" autocomplete="current-password" autofocus required><button class="primary" value="enter">进入</button><button value="cancel" formnovalidate>取消</button></form>
+</dialog>
+<dialog id="dialog"><h2 id="dialog-title">最近对话</h2><div id="log"></div><form method="dialog"><button>关闭</button></form></dialog>
+<script type="module" src="/src/main.ts"></script>
+</body></html>
